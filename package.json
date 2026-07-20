@@ -1,0 +1,33 @@
+{
+  "name": "odin-overview-converter",
+  "version": "1.0.0",
+  "description": "Convert the Odin language overview page into Markdown for LLM consumption, plus a pi extension that reads it.",
+  "type": "commonjs",
+  "main": "convert.js",
+  "bin": {
+    "convert": "convert.js"
+  },
+  "scripts": {
+    "start": "node convert.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": ["pi-package"],
+  "pi": {
+    "extensions": ["./index.ts"]
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "turndown": "^7.2.0",
+    "turndown-plugin-gfm": "^1.0.2"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "^0.80.7",
+    "@types/node": "^22.0.0",
+    "typebox": "^1.1.38",
+    "typescript": "^5.9.3"
+  }
+}
